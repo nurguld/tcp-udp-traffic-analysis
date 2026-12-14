@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SWE309 Project 13 — Comparative Analysis of TCP and UDP Traffic</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 16mm 15mm;
+    @bottom-center {
+      content: "SWE309 — Computer Networks | Project 13: Comparative Analysis of TCP and UDP Traffic | Page " counter(page);
+      font-size: 8pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+  .header-banner {
+    border-bottom: 3px solid #1d4ed8;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .course-tag {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  h1 {
+    font-size: 18pt;
+    margin: 4px 0 8px 0;
+    color: #0f172a;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 9pt;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #0f172a;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 3px;
+    margin: 16px 0 8px 0;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    color: #1e40af;
+    margin: 11px 0 5px 0;
+    break-after: avoid;
+  }
+  h4 {
+    font-size: 9.5pt;
+    color: #334155;
+    margin: 9px 0 4px 0;
+    break-after: avoid;
+  }
+  p { margin: 5px 0 7px 0; text-align: justify; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.8pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.7pt;
+    line-height: 1.35;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #2563eb;
+    padding: 7px 9px;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 6px 0 10px 0;
+    break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 11px 0;
+    font-size: 8.4pt;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .center { text-align: center; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 12px 0;
+    break-inside: avoid;
+  }
+  .fig-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 6px;
+    background: #ffffff;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .fig-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 4px auto;
+  }
+  .fig-cap {
+    font-size: 8pt;
+    color: #475569;
+    font-weight: 600;
+  }
+  .scenario-card {
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #0d9488;
+    background: #f8fafc;
+    padding: 6px 10px;
+    margin: 7px 0;
+    border-radius: 4px;
+    font-size: 9.2pt;
+    break-inside: avoid;
+  }
+  .scenario-card strong.sc-title {
+    display: block;
+    color: #0f172a;
+    margin-bottom: 3px;
+  }
+  .callout {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 3.5px solid #2563eb;
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 9pt;
+    margin: 7px 0;
+    break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-banner">
+  <div class="course-tag">Sakarya University • SWE309 Computer Networks • Project 13</div>
+  <h1>Comparative Analysis of TCP and UDP Traffic</h1>
+  <div class="meta-grid">
+    <div><strong>Member 1:</strong> Ayşe Dönmez (B251202350) — TCP Implementation</div>
+    <div><strong>Member 2:</strong> Nurgül Dinçer (B231202067) — UDP Implementation</div>
+    <div style="grid-column: 1 / -1;"><strong>Members 3 &amp; 4 (Joint):</strong> Ümit Ak (B241202351) &amp; Altin Tefiki (B261202801) — Test Scenarios, Wireshark Analysis, Report &amp; Presentation</div>
+  </div>
+</div>
+
+<h2>1. Objective and Scope</h2>
+
+<h3>1.1 Problem Statement</h3>
+<p>Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) represent two fundamentally distinct transport-layer models in the TCP/IP architecture. TCP provides a connection-oriented, reliable, ordered byte stream with flow control, error recovery, and congestion control, whereas UDP provides a connectionless, lightweight datagram service without built-in delivery guarantees, acknowledgments, or ordering.</p>
+<p>Informal comparisons frequently reduce this trade-off to oversimplified claims such as <em>"UDP is always faster than TCP."</em> The objective of this project is to implement an identical data transmission scenario over both TCP and UDP using raw POSIX C sockets, capture the traffic at the packet level with Wireshark, and analyze how protocol behavior, transfer duration, data integrity, and header overhead depend on specific network conditions.</p>
+
+<h3>1.2 Implemented Scope</h3>
+<ul>
+  <li><strong>Identical Application Workload:</strong> Custom TCP (<code>tcp_client.c</code>, <code>tcp_server.c</code>) and UDP (<code>udp_client.c</code>, <code>udp_server.c</code>) applications sending the same configurable payload volume (default <code>1,000,000</code> bytes).</li>
+  <li><strong>UDP Sequence Numbering:</strong> Each UDP datagram carries a 4-byte sequence number prepended to a <code>1,000</code>-byte payload chunk to detect lost, duplicate, and invalid packets at the receiver.</li>
+  <li><strong>Rate-Controlled Experiments:</strong> Configurable application pacing (<code>rate_mbps</code>) across <code>1 Mbps</code>, <code>5 Mbps</code>, <code>10 Mbps</code>, and <code>Unlimited (0)</code> modes.</li>
+  <li><strong>Packet-Level Capture &amp; Overhead Separation:</strong> Wireshark 5.0.0 and TShark 5.0.0 inspection of TCP 3-way handshake, ACKs, fast retransmissions, teardown, and separate accounting of wire header overhead versus application payload.</li>
+  <li><strong>Dual-Environment Validation:</strong> Cross-machine testing across two physical laptops over a Wi-Fi hotspot (<code>172.20.10.3 &harr; 172.20.10.2</code>), complemented by a reproducible WSL2 (<code>lo</code> + <code>tc netem</code>) test series covering <code>0%</code>, <code>5%</code>, and <code>10%</code> loss, increasing rates, and error scenarios.</li>
+</ul>
+
+<h2>2. Design</h2>
+
+<h3>2.1 System Architecture and Experimental Topology</h3>
+<p>Both implementations follow a client-server model built directly on the POSIX Socket API (<code>AF_INET</code>) without external networking frameworks. Two complementary topologies were used:</p>
+<pre>[Two-PC Physical Topology — Wireless Hotspot (MTU 1500)]
+  Client PC (172.20.10.3, WSL2 + Wireshark 5.0.0 + Clumsy 0.3)
+        |  Wi-Fi (802.11)
+        v
+  Mobile Hotspot AP (172.20.10.1) ---&gt; Server PC (172.20.10.2, Windows 11 WSL2 Mirrored Mode)
+
+[Controlled Loopback Topology — WSL2 Linux Kernel (MTU 65535)]
+  Client Process (127.0.0.1) ---&gt; lo + tc netem (0%, 5%, 10% loss) ---&gt; Server Process (127.0.0.1)
+                                       |
+                                  tcpdump (.pcap)</pre>
+<ul>
+  <li><strong>TCP Path (<code>SOCK_STREAM</code>, port <code>5001</code>):</strong> The server binds, listens (<code>listen(..., 5)</code>), accepts one client connection, reads the byte stream until EOF, and reports received bytes, missing bytes, and duration.</li>
+  <li><strong>UDP Path (<code>SOCK_DGRAM</code>, port <code>5002</code>):</strong> The connectionless server binds port <code>5002</code>, allocates a tracking array, and calls <code>recvfrom()</code> until all expected packets arrive or a <code>2</code>-second receive timeout expires.</li>
+</ul>
+
+<h3>2.2 Application-Level Message Formats</h3>
+<ul>
+  <li><strong>TCP Stream Format:</strong> The sender writes <code>1,000</code>-byte chunks filled with ASCII <code>'A'</code> (<code>0x41</code>). The OS TCP stack coalesces or segments data up to the path Maximum Segment Size (MSS = <code>1,460 B</code> on Ethernet/Wi-Fi, or <code>1,448 B</code> payload when 12-byte TCP Timestamps are enabled).</li>
+  <li><strong>UDP Datagram Format (<code>1,004</code>-byte UDP payload):</strong> Each <code>sendto()</code> call sends a fixed structure:</li>
+</ul>
+<table>
+  <thead>
+    <tr><th>Offset</th><th>Size</th><th>Field</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Bytes <code>0–3</code></td><td><code>4 bytes</code></td><td><code>sequence_number</code></td><td><code>uint32_t</code> packet index (<code>0</code> to <code>999</code> for 1 MB) in network byte order (<code>htonl</code>)</td></tr>
+    <tr><td>Bytes <code>4–1003</code></td><td><code>1,000 bytes</code></td><td><code>application_data</code></td><td>Payload chunk filled with ASCII <code>'A'</code> (<code>0x41</code>)</td></tr>
+  </tbody>
+</table>
+<p>For <code>1,000,000</code> bytes of application data, the UDP client transmits <code>1,000</code> datagrams, adding <code>4,000</code> bytes of application-level sequence headers.</p>
+
+<h3>2.3 Protocol Header Stack (Overhead Model)</h3>
+<p>To analyze wire overhead separately from application payload on Ethernet/Wi-Fi (<code>MTU 1500</code>):</p>
+<ul>
+  <li><strong>TCP Wire Frame:</strong> Ethernet II (<code>14 B</code>) + IPv4 (<code>20 B</code>) + TCP (<code>20 B</code> base + <code>12 B</code> options = <code>32 B</code>) + Payload (up to <code>1,448 B</code>) = <code>1,514 B</code> per full segment, plus <code>74 B</code> <code>SYN</code>/<code>SYN-ACK</code> frames and <code>66 B</code> pure <code>ACK</code>/<code>FIN</code> frames.</li>
+  <li><strong>UDP Wire Frame:</strong> Ethernet II (<code>14 B</code>) + IPv4 (<code>20 B</code>) + UDP (<code>8 B</code>) + Sequence Header (<code>4 B</code>) + Application Data (<code>1,000 B</code>) = <strong><code>1,046 bytes</code></strong> on wire (<code>46 bytes</code> / <code>4.40%</code> combined overhead per packet).</li>
+</ul>
+
+<h2>3. Implementation</h2>
+
+<h3>3.1 TCP Client and Server (<code>tcp/tcp_client.c</code>, <code>tcp/tcp_server.c</code>)</h3>
+<ul>
+  <li><strong>Handshake Timing:</strong> <code>tcp_client.c</code> brackets <code>connect()</code> with <code>clock_gettime(CLOCK_MONOTONIC, ...)</code> to isolate 3-way handshake setup latency from data transfer time.</li>
+  <li><strong>Rate Pacing:</strong> When <code>rate_mbps &gt; 0</code>, the client computes cumulative target deadlines (<code>total_sent * 8000 / rate_mbps</code> ns) and calls <code>clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...)</code> to avoid timing drift.</li>
+  <li><strong>Error &amp; Status Reporting:</strong> <code>send()</code> passes <code>MSG_NOSIGNAL</code> so unexpected peer closure returns <code>EPIPE</code> cleanly. <code>tcp_server.c</code> compares received bytes against <code>expected_bytes</code> and outputs <code>COMPLETE</code>, <code>INCOMPLETE</code>, <code>UNEXPECTED DATA SIZE</code>, or <code>FAILED</code>.</li>
+</ul>
+
+<h3>3.2 UDP Client and Server (<code>udp/udp_client.c</code>, <code>udp/udp_server.c</code>)</h3>
+<ul>
+  <li><strong>Sequence Tracking:</strong> <code>udp_client.c</code> packs <code>htonl((uint32_t)packets_sent)</code> into bytes <code>0..3</code>. <code>udp_server.c</code> allocates a zero-initialized array <code>received_sequence[expected_packets]</code>, validates packet length (<code>&ge; 4 B</code>) and sequence bounds, counts duplicates, and records unique arrivals.</li>
+  <li><strong>Receive Timeout:</strong> Because UDP has no connection teardown signal when packets are lost, <code>udp_server.c</code> sets <code>SO_RCVTIMEO = 2 seconds</code> so <code>recvfrom()</code> breaks out with <code>EAGAIN</code>/<code>EWOULDBLOCK</code> and reports missing packet statistics.</li>
+</ul>
+
+<h3>3.3 Key Design Decisions</h3>
+<ul>
+  <li><strong><code>1,000</code>-Byte Chunks:</strong> Selected to fit cleanly inside the <code>1,500</code>-byte Ethernet MTU (<code>1,032 B</code> IP packet for UDP), preventing IP fragmentation so each dropped frame maps 1-to-1 to a missing sequence number.</li>
+  <li><strong>Application-Byte Pacing:</strong> Rate limits pace application payload bytes, leaving protocol headers and retransmissions visible as separate network overhead in Wireshark.</li>
+</ul>
+
+<h2>4. Test Methodology</h2>
+
+<h3>4.1 Experimental Environment &amp; Wireshark Filters</h3>
+<ul>
+  <li><strong>Machines:</strong> Two Windows 11 laptops with WSL2 (Ubuntu, <code>gcc -Wall -Wextra</code>). For cross-machine validation, the server laptop (<code>172.20.10.2</code>) enabled WSL2 <code>networkingMode=mirrored</code> and firewall rules for TCP <code>5001</code> and UDP <code>5002</code>; the client laptop (<code>172.20.10.3</code>) connected via a shared Wi-Fi hotspot.</li>
+  <li><strong>Tools:</strong> Wireshark 5.0.0 (Npcap 1.89), TShark 5.0.0, Clumsy 0.3 (for 2-PC TCP <code>10%</code> drop), and WSL2 <code>tc netem</code> + <code>tcpdump</code> (for reproducible <code>0%/5%/10%</code> loss, rate scaling, and error tests).</li>
+  <li><strong>Wireshark Filters &amp; Rationale:</strong>
+    <ul>
+      <li><code>ip.addr == 172.20.10.2 and tcp.port == 5001</code> / <code>udp.port == 5002</code> — isolates experiment traffic from background OS/TLS packets.</li>
+      <li><code>tcp.analysis.retransmission || tcp.analysis.fast_retransmission || tcp.analysis.duplicate_ack</code> — highlights TCP recovery events.</li>
+      <li><code>tcp.flags.reset == 1 || icmp</code> — captures refused connections and unreachable-port ICMP responses.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>4.2 Test Scenarios (Initial Conditions, Steps, Expected vs. Observed)</h3>
+
+<div class="scenario-card">
+  <strong class="sc-title">Scenario 1 — Normal Operation (Lossless Baseline, 5 Mbps, 1,000,000 Bytes)</strong>
+  <strong>Initial Conditions:</strong> Server listening on port <code>5001</code> (TCP) / <code>5002</code> (UDP); <code>0%</code> artificial drop; run across two physical PCs and on WSL2 <code>lo</code>.<br>
+  <strong>Steps Taken:</strong> Start capture, launch server with <code>1000000</code> expected bytes, run client at rate <code>5</code>, save logs and <code>.pcapng</code>.<br>
+  <strong>Expected Results:</strong> Transfer completes near <code>1.60 s</code>. TCP delivers <code>100%</code> data; UDP delivers <code>1,000</code> packets in lossless <code>lo</code> and reflects any natural Wi-Fi loss without recovery.<br>
+  <strong>Observed Results:</strong> On <code>lo</code>, both delivered <code>100%</code> (<code>0</code> missing). On the 2-PC Wi-Fi hotspot, TCP delivered <code>1,000,000 B</code> (<code>0%</code> loss, <code>775</code> wire packets), while UDP lost <code>4/1,000</code> packets (<code>0.40%</code> natural wireless loss, <code>INCOMPLETE</code>).
+</div>
+
+<div class="scenario-card">
+  <strong class="sc-title">Scenario 2 — Artificial Packet Loss (5% and 10% Drop, 5 Mbps, 1,000,000 Bytes)</strong>
+  <strong>Initial Conditions:</strong> Controlled <code>tc netem loss 5%</code> and <code>10%</code> on WSL2 <code>lo</code>, plus 2-PC Clumsy <code>10%</code> TCP validation.<br>
+  <strong>Steps Taken:</strong> Apply loss rule, run TCP and UDP transfers, capture packets, remove loss rule.<br>
+  <strong>Expected Results:</strong> TCP recovers all lost segments via Duplicate ACKs and retransmissions; UDP loses ~<code>5%</code> and ~<code>10%</code> of packets permanently.<br>
+  <strong>Observed Results:</strong> TCP delivered <code>1,000,000 B</code> (<code>0%</code> missing) in every test (<code>6</code> Retx at <code>5%</code> <code>tc netem</code>; <code>16</code> Retx, <code>3</code> Fast Retx, <code>5</code> Dup ACKs in 2-PC Clumsy <code>10%</code>). UDP permanently lost <code>42</code> packets (<code>4.20%</code>) at <code>5%</code> and <code>108</code> packets (<code>10.80%</code>) at <code>10%</code>.
+</div>
+
+<div class="scenario-card">
+  <strong class="sc-title">Scenario 3 — Load / Scale Variation (Increasing Rates: 1, 5, 10 Mbps &amp; Unlimited 0)</strong>
+  <strong>Initial Conditions:</strong> Lossless WSL2 <code>lo</code>; <code>1,000,000 B</code> payload (plus <code>5,000,000 B</code> unlimited burst).<br>
+  <strong>Steps Taken:</strong> Execute TCP and UDP clients with rate <code>1</code>, <code>5</code>, <code>10</code>, and <code>0</code>.<br>
+  <strong>Expected Results:</strong> Paced durations scale linearly (<code>~8.0 s</code>, <code>~1.6 s</code>, <code>~0.8 s</code>); unlimited rate reveals syscall and segmentation differences.<br>
+  <strong>Observed Results:</strong> Paced tests matched target rates closely. At <code>Unlimited (0)</code>, TCP finished <code>1 MB</code> in <code>0.0017 s</code> and <code>5 MB</code> in <code>0.0065 s</code>, outperforming UDP (<code>0.0076 s</code> and <code>0.0317 s</code>) due to TCP segment coalescing versus per-packet UDP syscalls.
+</div>
+
+<div class="scenario-card">
+  <strong class="sc-title">Scenario 4 — Error Conditions (Unreachable Server &amp; Mid-Transfer Termination)</strong>
+  <strong>Initial Conditions:</strong> (A) Servers closed; (B) Servers running at <code>1 Mbps</code> and killed via <code>SIGKILL</code> after <code>2 s</code>.<br>
+  <strong>Steps Taken:</strong> Run TCP and UDP clients under both failure modes while capturing with <code>tcpdump</code>.<br>
+  <strong>Expected Results:</strong> TCP immediately reports connection refusal or broken pipe; UDP sends blindly without application-level error detection.<br>
+  <strong>Observed Results:</strong> Under (A), TCP exited immediately with <code>Connection refused</code> (<code>SYN &rarr; RST, ACK</code>), whereas UDP transmitted all <code>1,000</code> packets despite <code>1,000</code> <code>ICMP Port Unreachable</code> errors. Under (B), TCP stopped with <code>Send failed: Broken pipe</code>, while UDP transmitted for the full <code>8.00 s</code>.
+</div>
+
+<div class="callout">
+  <strong>Measurement Note:</strong> In <code>udp_server.c</code>, <code>clock_gettime()</code> starts before <code>recvfrom()</code> blocks and exits after the <code>2 s</code> <code>SO_RCVTIMEO</code> expires whenever packets are lost. Thus, raw UDP server <code>Reception duration</code> includes startup wait plus <code>2.0 s</code> timeout tail on lossy runs; Client Send Duration and Wireshark Capture Duration are reported alongside it for accuracy.
+</div>
+
+<h2>5. Findings</h2>
+
+<h3>5.1 Quantitative Measurement Tables</h3>
+
+<h4>Table 1: Two-Physical-PC Wireless Hotspot Validation (1,000,000 App Bytes @ 5 Mbps)</h4>
+<table>
+  <thead>
+    <tr>
+      <th>Test Run</th><th>App Bytes Received</th><th>Missing Packets / Bytes</th><th>Wire Pkts (C&rarr;S / S&rarr;C)</th>
+      <th>Total Wire Bytes</th><th>Overhead (Bytes / %)</th><th>Wireshark Dur.</th><th>Client Send Dur.</th><th>TCP Recovery</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TCP 0% Loss</strong></td><td class="center">1,000,000</td><td class="center">0 / 0 B (0.00%)</td><td class="center">775 (663 / 112)</td><td class="center">1,051,166 B</td><td class="center">51,166 B (4.87%)</td><td class="center">2.0300 s</td><td class="center">1.5985 s</td><td>0 Retx, 0 Dup ACK</td></tr>
+    <tr><td><strong>UDP 0% Loss (Wi-Fi)</strong></td><td class="center">996,000</td><td class="center">4 / 4,000 B (0.40%)</td><td class="center">1,000 (1,000 / 0)</td><td class="center">1,046,000 B</td><td class="center">46,000 B (4.40%)</td><td class="center">1.5982 s</td><td class="center">1.6002 s</td><td>N/A (Wi-Fi drop)</td></tr>
+    <tr><td><strong>TCP 10% Clumsy</strong></td><td class="center">1,000,000</td><td class="center">0 / 0 B (0.00%)</td><td class="center">1,081 (768 / 313)</td><td class="center">1,094,490 B</td><td class="center">94,490 B (8.63%)</td><td class="center">1.6475 s</td><td class="center">1.6025 s</td><td><strong>16 Retx, 3 Fast Retx, 5 Dup ACK</strong></td></tr>
+  </tbody>
+</table>
+
+<h4>Table 2: Controlled WSL2 Loss Matrix (<code>lo + tc netem</code>, 1,000,000 App Bytes @ 5 Mbps)</h4>
+<table>
+  <thead>
+    <tr>
+      <th>Protocol</th><th>Loss</th><th>App Bytes Recv</th><th>Missing Pkts</th><th>Missing (%)</th>
+      <th>Client Send (s)</th><th>Server Recv (s)</th><th>Status</th><th>Observed Wire Behavior</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>TCP</strong></td><td class="center">0%</td><td class="center">1,000,000</td><td class="center">0</td><td class="center">0.00%</td><td class="center">1.5986</td><td class="center">1.5986</td><td class="center">COMPLETE</td><td>0 Retx, 0 Dup ACK</td></tr>
+    <tr><td><strong>UDP</strong></td><td class="center">0%</td><td class="center">1,000,000</td><td class="center">0</td><td class="center">0.00%</td><td class="center">1.6001</td><td class="center">1.7527</td><td class="center">COMPLETE</td><td>1,000 / 1,000 datagrams delivered</td></tr>
+    <tr><td><strong>TCP</strong></td><td class="center">5%</td><td class="center">1,000,000</td><td class="center">0</td><td class="center">0.00%</td><td class="center">1.5985</td><td class="center">1.6628</td><td class="center">COMPLETE</td><td>6 Retx, 5 Fast Retx, 6 Dup ACK</td></tr>
+    <tr><td><strong>UDP</strong></td><td class="center">5%</td><td class="center">958,000</td><td class="center">42</td><td class="center"><strong>4.20%</strong></td><td class="center">1.6002</td><td class="center">3.7621 <em>(incl. 2s)</em></td><td class="center">INCOMPLETE</td><td>958 UDP packets captured on wire</td></tr>
+    <tr><td><strong>TCP</strong></td><td class="center">10%</td><td class="center">1,000,000</td><td class="center">0</td><td class="center">0.00%</td><td class="center">1.5985</td><td class="center">1.6316</td><td class="center">COMPLETE</td><td>3 Retx, 3 Fast Retx, 3 Dup ACK</td></tr>
+    <tr><td><strong>UDP</strong></td><td class="center">10%</td><td class="center">892,000</td><td class="center">108</td><td class="center"><strong>10.80%</strong></td><td class="center">1.6002</td><td class="center">3.7703 <em>(incl. 2s)</em></td><td class="center">INCOMPLETE</td><td>892 UDP packets captured on wire</td></tr>
+  </tbody>
+</table>
+
+<h4>Table 3: Increasing Transmission Rates (Lossless WSL2 <code>lo</code>, 0% Loss)</h4>
+<table>
+  <thead>
+    <tr>
+      <th>Target Rate</th><th>Payload Size</th><th>TCP Send / Recv (s)</th><th>TCP Recv Goodput</th>
+      <th>UDP Send / Recv (s)</th><th>UDP Send Goodput</th><th>Missing Data (TCP / UDP)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1 Mbps</strong></td><td class="center">1,000,000 B</td><td class="center">7.9924 / 7.9923</td><td class="center">1.001 Mbps</td><td class="center">8.0001 / 8.1465</td><td class="center">1.000 Mbps</td><td class="center">0.00% / 0.00%</td></tr>
+    <tr><td><strong>5 Mbps</strong></td><td class="center">1,000,000 B</td><td class="center">1.5986 / 1.5986</td><td class="center">5.004 Mbps</td><td class="center">1.6001 / 1.7527</td><td class="center">5.000 Mbps</td><td class="center">0.00% / 0.00%</td></tr>
+    <tr><td><strong>10 Mbps</strong></td><td class="center">1,000,000 B</td><td class="center">0.7993 / 0.7994</td><td class="center">10.008 Mbps</td><td class="center">0.8001 / 0.9534</td><td class="center">9.999 Mbps</td><td class="center">0.00% / 0.00%</td></tr>
+    <tr><td><strong>Unlimited (0)</strong></td><td class="center">1,000,000 B</td><td class="center">0.001707 / 0.001759</td><td class="center">4,548.0 Mbps</td><td class="center">0.007570 / 0.1622</td><td class="center">1,056.8 Mbps</td><td class="center">0.00% / 0.00%</td></tr>
+    <tr><td><strong>Unlimited (0)</strong></td><td class="center">5,000,000 B</td><td class="center">0.006493 / 0.006487</td><td class="center">6,166.2 Mbps</td><td class="center">0.031737 / 0.1853</td><td class="center">1,260.4 Mbps</td><td class="center">0.00% / 0.00%</td></tr>
+  </tbody>
+</table>
+
+<h4>Table 4: Protocol Overhead vs. Application Payload (2-PC Captures, 1,000,000 App Bytes)</h4>
+<table>
+  <thead>
+    <tr><th>Scenario</th><th>Total Wire Bytes</th><th>App Payload</th><th>Overhead (Bytes)</th><th>Overhead (%)</th><th>Composition</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>UDP 0% Loss</strong></td><td class="center">1,046,000 B</td><td class="center">1,000,000 B</td><td class="center">46,000 B</td><td class="center">4.40%</td><td><code>42,000 B</code> (Eth+IP+UDP) + <code>4,000 B</code> (4-B Seq Header &times; 1,000)</td></tr>
+    <tr><td><strong>TCP 0% Loss</strong></td><td class="center">1,051,166 B</td><td class="center">1,000,000 B</td><td class="center">51,166 B</td><td class="center">4.87%</td><td><code>663</code> C&rarr;S segments (MSS 1448 B + SYN/ACK) + <code>112</code> S&rarr;C ACKs (<code>7,400 B</code>)</td></tr>
+    <tr><td><strong>TCP 10% Loss</strong></td><td class="center">1,094,490 B</td><td class="center">1,000,000 B</td><td class="center">94,490 B</td><td class="center">8.63%</td><td><code>16</code> retransmitted segments + <code>313</code> S&rarr;C ACK/SACK frames (<code>20,762 B</code>)</td></tr>
+  </tbody>
+</table>
+
+<h3>5.2 Performance Charts</h3>
+<div class="grid-2">
+  <div class="fig-box">
+    <img src="report_assets/charts/chart1_loss_vs_dataloss.png" alt="Chart 1">
+    <div class="fig-cap">Figure 1: Application data loss under controlled tc netem drop.</div>
+  </div>
+  <div class="fig-box">
+    <img src="report_assets/charts/chart2_loss_vs_duration.png" alt="Chart 2">
+    <div class="fig-cap">Figure 2: Transfer duration under 0%, 5%, and 10% packet loss.</div>
+  </div>
+  <div class="fig-box">
+    <img src="report_assets/charts/chart3_rate_scaling.png" alt="Chart 3">
+    <div class="fig-cap">Figure 3: Transfer duration across 1, 5, 10 Mbps, and Unlimited rates.</div>
+  </div>
+  <div class="fig-box">
+    <img src="report_assets/charts/chart4_overhead_breakdown.png" alt="Chart 4">
+    <div class="fig-cap">Figure 4: Wire overhead vs. 1 MB payload on 2-PC Wi-Fi hotspot.</div>
+  </div>
+</div>
+
+<h3>5.3 Two-PC Terminal Evidence</h3>
+<div class="grid-2">
+  <div class="fig-box">
+    <img src="report_assets/evidence_2pc/tcp_0loss_client.jpeg" alt="2-PC TCP Client">
+    <div class="fig-cap">Figure 5a: 2-PC TCP Client (172.20.10.3, 1.598s, 1 MB sent).</div>
+  </div>
+  <div class="fig-box">
+    <img src="report_assets/evidence_2pc/tcp_0loss_server.jpeg" alt="2-PC TCP Server">
+    <div class="fig-cap">Figure 5b: 2-PC TCP Server (172.20.10.2, 0.00% loss, COMPLETE).</div>
+  </div>
+  <div class="fig-box">
+    <img src="report_assets/evidence_2pc/udp_0loss_client.jpeg" alt="2-PC UDP Client">
+    <div class="fig-cap">Figure 5c: 2-PC UDP Client (1,000 packets sent in 1.600s).</div>
+  </div>
+  <div class="fig-box">
+    <img src="report_assets/evidence_2pc/udp_0loss_server.jpeg" alt="2-PC UDP Server">
+    <div class="fig-cap">Figure 5d: 2-PC UDP Server (996/1000 received; 0.40% Wi-Fi loss).</div>
+  </div>
+</div>
+
+<h3>5.4 Annotated Packet Logs (Wireshark / TShark Traces)</h3>
+
+<h4>A. Two-PC TCP Handshake, Data Coalescing, and Teardown (<code>tcp_0loss_5mbps.pcapng</code>)</h4>
+<pre>Frame  Time(s)    Src -&gt; Dst                  Len   Info / Annotation
+94     30.290333  172.20.10.3 -&gt; 172.20.10.2  74    51910 -&gt; 5001 [SYN] Seq=0 MSS=1460 SACK_PERM WS=1024
+                                                    ^ Step 1 of 3-way handshake; advertises MSS=1460 &amp; SACK
+95     30.355993  172.20.10.2 -&gt; 172.20.10.3  74    5001 -&gt; 51910 [SYN, ACK] Seq=0 Ack=1 MSS=1460 SACK_PERM
+                                                    ^ Step 2 (~65.7 ms RTT); server acknowledges client SYN
+96     30.356414  172.20.10.3 -&gt; 172.20.10.2  66    51910 -&gt; 5001 [ACK] Seq=1 Ack=1 Win=64512
+                                                    ^ Step 3; connection ESTABLISHED
+97     30.356476  172.20.10.3 -&gt; 172.20.10.2  1066  51910 -&gt; 5001 [PSH, ACK] Seq=1 Len=1000
+                                                    ^ First 1,000-byte chunk + 66 B Eth/IP/TCP headers
+98     30.359749  172.20.10.3 -&gt; 172.20.10.2  1514  51910 -&gt; 5001 [ACK] Seq=1001 Len=1448
+                                                    ^ Stream coalesced up to MSS (1,448 B data + 66 B hdr)
+887    32.320014  172.20.10.2 -&gt; 172.20.10.3  66    5001 -&gt; 51910 [ACK] Seq=1 Ack=1000002
+888    32.320015  172.20.10.2 -&gt; 172.20.10.3  66    5001 -&gt; 51910 [FIN, ACK] Seq=1 Ack=1000002
+889    32.320357  172.20.10.3 -&gt; 172.20.10.2  66    51910 -&gt; 5001 [ACK] Seq=1000002 Ack=2  (Teardown complete)</pre>
+
+<h4>B. Two-PC TCP Recovery: Duplicate ACKs, SACK, and Fast Retransmission (<code>tcp_10loss_5mbps.pcapng</code>)</h4>
+<pre>Frame  Time(s)    Src -&gt; Dst                  Len   Info / Annotation
+169    3.945240   172.20.10.2 -&gt; 172.20.10.3  66    5001 -&gt; 51872 [ACK] Seq=1 Ack=119689
+                                                    ^ Last contiguous byte acknowledged = 119688
+172    3.949129   172.20.10.2 -&gt; 172.20.10.3  78    [TCP Dup ACK 169#1] Ack=119689 SLE=142721 SRE=145617
+                                                    ^ Out-of-order segment received; SACK marks gap
+173    3.949381   172.20.10.3 -&gt; 172.20.10.2  1378  [TCP Retransmission] Seq=119689 Len=1312
+174    3.949412   172.20.10.3 -&gt; 172.20.10.2  1514  [TCP Retransmission] Seq=121001 Len=1448
+175    3.949438   172.20.10.2 -&gt; 172.20.10.3  78    [TCP Dup ACK 169#2] Ack=119689 SLE=142721 SRE=147065
+176    3.949634   172.20.10.3 -&gt; 172.20.10.2  1514  [TCP Fast Retransmission] Seq=122449 Len=1448
+177    3.954065   172.20.10.2 -&gt; 172.20.10.3  78    [TCP Dup ACK 169#3] Ack=119689 SLE=142721 SRE=148513
+179    3.954651   172.20.10.3 -&gt; 172.20.10.2  1514  [TCP Fast Retransmission] Seq=123897 Len=1448</pre>
+
+<h4>C. UDP Sequence Payload &amp; Unrecovered Loss Gap (<code>udp_0loss_5mbps_clean.pcapng</code> &amp; <code>local_udp_10loss_5mbps.pcap</code>)</h4>
+<pre>[2-PC UDP Packet Format — udp_0loss_5mbps_clean.pcapng]
+Frame 1 | t=0.000000s | 172.20.10.3 -&gt; 172.20.10.2 | Wire=1046 B | UDP Len=1012
+  Hex[0..15]: 00 00 00 00  41 41 41 41 41 41 41 41 41 41 41 41  (Seq=0 + 1,000 B ASCII 'A')
+
+[Unrecovered Loss Under 10% tc netem — local_udp_10loss_5mbps.pcap]
+Frame 7  | t=0.009698s | Wire=1046 B | seqHex=00000006 (Seq = 6)
+Frame 8  | t=0.011302s | Wire=1046 B | seqHex=00000007 (Seq = 7)
+  --&gt; DROPPED PACKET: Seq = 8 lost; no Dup ACK, no retransmission!
+Frame 9  | t=0.014479s | Wire=1046 B | seqHex=00000009 (Seq = 9)</pre>
+
+<h4>D. Unreachable Server Error Trace (<code>local_error_unreachable.pcap</code>)</h4>
+<pre>Frame  Time(s)   Proto  Len   Info / Annotation
+1      0.000000  TCP    74    32942 -&gt; 5009 [SYN]               (TCP client initiates handshake)
+2      0.000021  TCP    54    5009 -&gt; 32942 [RST, ACK]          (Immediate Connection refused)
+3      0.011444  UDP    1046  47077 -&gt; 5002 Len=1004            (UDP client sends packet 0 blindly)
+4      0.011510  ICMP   590   Destination unreachable (Port unreachable)
+5..2002          UDP/ICMP     Client finishes all 1,000 datagrams despite 1,000 ICMP errors</pre>
+
+<h2>6. Evaluation</h2>
+
+<h3>6.1 Condition-Based Analysis (Avoiding Blanket Generalizations)</h3>
+<p>Our measurements show that neither protocol is universally superior; performance depends strictly on experimental conditions:</p>
+<ol>
+  <li><strong>Lossless, Paced Traffic (<code>1</code>, <code>5</code>, <code>10 Mbps</code>):</strong> When pacing governs transmission, TCP and UDP send durations are nearly identical (<code>1.599 s</code> vs. <code>1.600 s</code> at <code>5 Mbps</code>). However, over Wi-Fi, TCP adds a <code>0.066 s</code> 3-way handshake and extends total wire lifetime to <code>2.030 s</code> until final <code>ACK</code>/<code>FIN</code> teardown, whereas UDP completes wire transmission in <code>1.598 s</code>.</li>
+  <li><strong>Unlimited / High-Rate Loopback Traffic (<code>Unlimited 0</code>):</strong> Directly refuting the generalization that <em>"UDP is always faster"</em>, TCP completed <code>1 MB</code> in <code>0.0017 s</code> vs. UDP's <code>0.0076 s</code> (~4.4&times; faster) and <code>5 MB</code> in <code>0.0065 s</code> vs. <code>0.0317 s</code> (~4.9&times; faster). Because TCP is a byte stream, the kernel coalesced writes into large loopback segments (<code>MTU 65535</code>), whereas UDP preserved <code>1,000</code>/<code>5,000</code> datagram boundaries, incurring per-packet syscall overhead.</li>
+  <li><strong>Lossy Networks (Natural Wi-Fi Loss, <code>5%</code>/<code>10%</code> <code>tc netem</code>, <code>10%</code> Clumsy):</strong> TCP delivered <code>100%</code> of application data in every lossy run via SACK, Duplicate ACKs, and Fast Retransmissions, at the cost of extra wire overhead (rising from <code>4.87%</code> to <code>8.63%</code> under <code>10%</code> drop). UDP maintained constant wire rate and lower per-packet overhead (<code>4.40%</code>), but lost <code>0.40%</code> (Wi-Fi), <code>4.20%</code> (<code>5%</code> loss), and <code>10.80%</code> (<code>10%</code> loss) of data permanently because it lacks Layer-4 recovery.</li>
+  <li><strong>Failure Detection:</strong> TCP immediately detects closed ports (<code>RST</code>) and server crashes (<code>EPIPE</code>), while UDP's connectionless socket continues transmitting despite <code>ICMP Port Unreachable</code> replies, requiring application-level timeouts (such as <code>SO_RCVTIMEO</code>) to terminate.</li>
+</ol>
+
+<h3>6.2 Limitations and Remaining Work</h3>
+<ul>
+  <li><strong>UDP Server Timer Offset:</strong> <code>udp_server.c</code> starts timing before receiving the first packet and waits <code>2 s</code> on <code>SO_RCVTIMEO</code> when packets drop; timing from first valid packet to last valid packet would isolate pure network transfer duration.</li>
+  <li><strong>Single-Client Server &amp; <code>SO_REUSEADDR</code>:</strong> <code>tcp_server.c</code> serves one client per run without <code>SO_REUSEADDR</code>, requiring short waits or port increments during rapid consecutive tests.</li>
+  <li><strong>Environment Scope:</strong> Full loss and rate-scaling sweeps ran over WSL2 <code>lo</code> + <code>tc netem</code>, while 2-PC validation used a single-hop Wi-Fi hotspot. Future work could implement a Selective Repeat ACK mechanism over UDP to quantify the latency penalty of custom reliability.</li>
+</ul>
+
+<h2>7. Contributions and Resources</h2>
+
+<h3>7.1 Group Member Contributions</h3>
+<table>
+  <thead>
+    <tr><th>Student ID &amp; Name</th><th>Role &amp; Tasks Undertaken</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>B251202350 — Ayşe Dönmez</strong> <em>(Member 1)</em></td><td>Implemented <code>tcp/tcp_client.c</code>, <code>tcp/tcp_server.c</code>, and <code>tcp/README.md</code> with rate pacing and handshake timing; documented TCP design/implementation and TCP live demo.</td></tr>
+    <tr><td><strong>B231202067 — Nurgül Dinçer</strong> <em>(Member 2)</em></td><td>Created repository (<code>nurguld/tcp-udp-traffic-analysis</code>); implemented <code>udp/udp_client.c</code> and <code>udp/udp_server.c</code> with 4-byte sequence numbering and loss counters; documented UDP implementation and UDP live demo.</td></tr>
+    <tr><td><strong>B241202351 — Ümit Ak<br>B261202801 — Altin Tefiki</strong><br><em>(Members 3 &amp; 4 — Joint)</em></td><td>Jointly executed all testing and reporting tasks: configured the 2-PC Wi-Fi hotspot (WSL2 mirrored mode, firewall rules, Wireshark 5.0.0, Clumsy 0.3) and controlled WSL2 (<code>tc netem</code>, <code>tcpdump</code>) test environments; ran all lossless, lossy, rate-scaling, and error experiments; extracted and annotated packet logs; generated performance charts; wrote Objective/Scope, Test Methodology, Findings, condition-based Evaluation, Limitations, and Operational Instructions; and assembled the final report and 10–15 minute presentation.</td></tr>
+  </tbody>
+</table>
+
+<h3>7.2 Libraries, Tools, and External Support</h3>
+<ul>
+  <li><strong>Standard POSIX C Libraries:</strong> <code>sys/socket.h</code>, <code>arpa/inet.h</code>, <code>netinet/in.h</code>, <code>unistd.h</code>, <code>time.h</code>, <code>errno.h</code>, <code>stdint.h</code> (zero external networking libraries).</li>
+  <li><strong>Tools:</strong> GCC, WSL2 (Ubuntu), Wireshark 5.0.0 (Npcap 1.89), TShark 5.0.0, Clumsy 0.3, <code>tc netem</code>, <code>tcpdump</code>, and PowerShell <code>System.Drawing</code>.</li>
+  <li><strong>Course Materials:</strong> SWE309 Computer Networks Lecture Notes (Weeks 1, 2, 4, 6, 9, and 10).</li>
+  <li><strong>AI-Assisted Tools Disclosure:</strong> An AI assistant (Antigravity / Gemini) was used to assist with WSL2 firewall troubleshooting, automating the local <code>tc netem</code> test script, extracting TShark metrics from captured <code>.pcap</code>/<code>.pcapng</code> files, generating charts, and editing/formatting this report. All source code, captures, and experimental findings were directly verified by the group.</li>
+</ul>
+
+</body>
+</html>
