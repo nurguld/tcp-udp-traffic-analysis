@@ -1,0 +1,437 @@
+=== Compiling C binaries into /tmp ===
+Compilation OK.
+
+========================================
+TEST: local_tcp_0loss_5mbps (TCP port=5001 rate=5 bytes=1000000)
+========================================
+--- CLIENT ---
+TCP socket created successfully.
+Connected to TCP server.
+Connection establishment duration: 0.000201 seconds
+Target rate: 5 Mbps
+Data transmission completed.
+Total sent data: 1000000 bytes
+Sending duration: 1.598593 seconds
+TCP connection closed.
+--- SERVER ---
+TCP socket created successfully.
+TCP server listening on port 5001...
+Client connected: 127.0.0.1:57742
+Expected data: 1000000 bytes
+Total received data: 1000000 bytes
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 1.598573 seconds
+Transfer status: COMPLETE
+TCP connection closed.
+
+========================================
+TEST: local_udp_0loss_5mbps (UDP port=5002 rate=5 bytes=1000000)
+========================================
+--- CLIENT ---
+UDP client started.
+Server: 127.0.0.1:5002
+Application data: 1000000 bytes
+Expected packets: 1000
+Target rate: 5.00 Mbps
+
+--- UDP CLIENT RESULTS ---
+Total application data sent: 1000000 bytes
+Total packets sent: 1000
+Sending duration: 1.600113 seconds
+--- SERVER ---
+UDP server listening on port 5002...
+Expected application data: 1000000 bytes
+Expected packets: 1000
+
+--- UDP SERVER RESULTS ---
+Expected data: 1000000 bytes
+Total received application data: 1000000 bytes
+Expected packets: 1000
+Unique received packets: 1000
+Missing packets: 0
+Duplicate packets: 0
+Invalid packets: 0
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 1.752675 seconds
+Transfer status: COMPLETE
+
+========================================
+TEST: local_tcp_5loss_5mbps (TCP port=5003 rate=5 bytes=1000000)
+========================================
+--- CLIENT ---
+TCP socket created successfully.
+Connected to TCP server.
+Connection establishment duration: 0.000227 seconds
+Target rate: 5 Mbps
+Data transmission completed.
+Total sent data: 1000000 bytes
+Sending duration: 1.598484 seconds
+TCP connection closed.
+--- SERVER ---
+TCP socket created successfully.
+TCP server listening on port 5003...
+Client connected: 127.0.0.1:39922
+Expected data: 1000000 bytes
+Total received data: 1000000 bytes
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 1.662790 seconds
+Transfer status: COMPLETE
+TCP connection closed.
+
+========================================
+TEST: local_udp_5loss_5mbps (UDP port=5002 rate=5 bytes=1000000)
+========================================
+--- CLIENT ---
+UDP client started.
+Server: 127.0.0.1:5002
+Application data: 1000000 bytes
+Expected packets: 1000
+Target rate: 5.00 Mbps
+
+--- UDP CLIENT RESULTS ---
+Total application data sent: 1000000 bytes
+Total packets sent: 1000
+Sending duration: 1.600157 seconds
+--- SERVER ---
+UDP server listening on port 5002...
+Expected application data: 1000000 bytes
+Expected packets: 1000
+Receive timeout reached.
+
+--- UDP SERVER RESULTS ---
+Expected data: 1000000 bytes
+Total received application data: 958000 bytes
+Expected packets: 1000
+Unique received packets: 958
+Missing packets: 42
+Duplicate packets: 0
+Invalid packets: 0
+Missing data: 42000 bytes
+Missing data rate: 4.20%
+Reception duration: 3.762069 seconds
+Transfer status: INCOMPLETE
+
+========================================
+TEST: local_tcp_10loss_5mbps (TCP port=5004 rate=5 bytes=1000000)
+========================================
+--- CLIENT ---
+TCP socket created successfully.
+Connected to TCP server.
+Connection establishment duration: 0.000202 seconds
+Target rate: 5 Mbps
+Data transmission completed.
+Total sent data: 1000000 bytes
+Sending duration: 1.598502 seconds
+TCP connection closed.
+--- SERVER ---
+TCP socket created successfully.
+TCP server listening on port 5004...
+Client connected: 127.0.0.1:36204
+Expected data: 1000000 bytes
+Total received data: 1000000 bytes
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 1.631562 seconds
+Transfer status: COMPLETE
+TCP connection closed.
+
+========================================
+TEST: local_udp_10loss_5mbps (UDP port=5002 rate=5 bytes=1000000)
+========================================
+--- CLIENT ---
+UDP client started.
+Server: 127.0.0.1:5002
+Application data: 1000000 bytes
+Expected packets: 1000
+Target rate: 5.00 Mbps
+
+--- UDP CLIENT RESULTS ---
+Total application data sent: 1000000 bytes
+Total packets sent: 1000
+Sending duration: 1.600162 seconds
+--- SERVER ---
+UDP server listening on port 5002...
+Expected application data: 1000000 bytes
+Expected packets: 1000
+Receive timeout reached.
+
+--- UDP SERVER RESULTS ---
+Expected data: 1000000 bytes
+Total received application data: 892000 bytes
+Expected packets: 1000
+Unique received packets: 892
+Missing packets: 108
+Duplicate packets: 0
+Invalid packets: 0
+Missing data: 108000 bytes
+Missing data rate: 10.80%
+Reception duration: 3.770285 seconds
+Transfer status: INCOMPLETE
+
+========================================
+TEST: local_tcp_0loss_1mbps (TCP port=5005 rate=1 bytes=1000000)
+========================================
+--- CLIENT ---
+TCP socket created successfully.
+Connected to TCP server.
+Connection establishment duration: 0.000161 seconds
+Target rate: 1 Mbps
+Data transmission completed.
+Total sent data: 1000000 bytes
+Sending duration: 7.992406 seconds
+TCP connection closed.
+--- SERVER ---
+TCP socket created successfully.
+TCP server listening on port 5005...
+Client connected: 127.0.0.1:57012
+Expected data: 1000000 bytes
+Total received data: 1000000 bytes
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 7.992294 seconds
+Transfer status: COMPLETE
+TCP connection closed.
+
+========================================
+TEST: local_udp_0loss_1mbps (UDP port=5002 rate=1 bytes=1000000)
+========================================
+--- CLIENT ---
+UDP client started.
+Server: 127.0.0.1:5002
+Application data: 1000000 bytes
+Expected packets: 1000
+Target rate: 1.00 Mbps
+
+--- UDP CLIENT RESULTS ---
+Total application data sent: 1000000 bytes
+Total packets sent: 1000
+Sending duration: 8.000091 seconds
+--- SERVER ---
+UDP server listening on port 5002...
+Expected application data: 1000000 bytes
+Expected packets: 1000
+
+--- UDP SERVER RESULTS ---
+Expected data: 1000000 bytes
+Total received application data: 1000000 bytes
+Expected packets: 1000
+Unique received packets: 1000
+Missing packets: 0
+Duplicate packets: 0
+Invalid packets: 0
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 8.146492 seconds
+Transfer status: COMPLETE
+
+========================================
+TEST: local_tcp_0loss_10mbps (TCP port=5006 rate=10 bytes=1000000)
+========================================
+--- CLIENT ---
+TCP socket created successfully.
+Connected to TCP server.
+Connection establishment duration: 0.000225 seconds
+Target rate: 10 Mbps
+Data transmission completed.
+Total sent data: 1000000 bytes
+Sending duration: 0.799314 seconds
+TCP connection closed.
+--- SERVER ---
+TCP socket created successfully.
+TCP server listening on port 5006...
+Client connected: 127.0.0.1:48838
+Expected data: 1000000 bytes
+Total received data: 1000000 bytes
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 0.799354 seconds
+Transfer status: COMPLETE
+TCP connection closed.
+
+========================================
+TEST: local_udp_0loss_10mbps (UDP port=5002 rate=10 bytes=1000000)
+========================================
+--- CLIENT ---
+UDP client started.
+Server: 127.0.0.1:5002
+Application data: 1000000 bytes
+Expected packets: 1000
+Target rate: 10.00 Mbps
+
+--- UDP CLIENT RESULTS ---
+Total application data sent: 1000000 bytes
+Total packets sent: 1000
+Sending duration: 0.800094 seconds
+--- SERVER ---
+UDP server listening on port 5002...
+Expected application data: 1000000 bytes
+Expected packets: 1000
+
+--- UDP SERVER RESULTS ---
+Expected data: 1000000 bytes
+Total received application data: 1000000 bytes
+Expected packets: 1000
+Unique received packets: 1000
+Missing packets: 0
+Duplicate packets: 0
+Invalid packets: 0
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 0.953356 seconds
+Transfer status: COMPLETE
+
+========================================
+TEST: local_tcp_0loss_unlimited_1mb (TCP port=5007 rate=0 bytes=1000000)
+========================================
+--- CLIENT ---
+TCP socket created successfully.
+Connected to TCP server.
+Connection establishment duration: 0.000217 seconds
+Target rate: Unlimited
+Data transmission completed.
+Total sent data: 1000000 bytes
+Sending duration: 0.001707 seconds
+TCP connection closed.
+--- SERVER ---
+TCP socket created successfully.
+TCP server listening on port 5007...
+Client connected: 127.0.0.1:59894
+Expected data: 1000000 bytes
+Total received data: 1000000 bytes
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 0.001759 seconds
+Transfer status: COMPLETE
+TCP connection closed.
+
+========================================
+TEST: local_udp_0loss_unlimited_1mb (UDP port=5002 rate=0 bytes=1000000)
+========================================
+--- CLIENT ---
+UDP client started.
+Server: 127.0.0.1:5002
+Application data: 1000000 bytes
+Expected packets: 1000
+Target rate: 0.00 Mbps
+
+--- UDP CLIENT RESULTS ---
+Total application data sent: 1000000 bytes
+Total packets sent: 1000
+Sending duration: 0.007570 seconds
+--- SERVER ---
+UDP server listening on port 5002...
+Expected application data: 1000000 bytes
+Expected packets: 1000
+
+--- UDP SERVER RESULTS ---
+Expected data: 1000000 bytes
+Total received application data: 1000000 bytes
+Expected packets: 1000
+Unique received packets: 1000
+Missing packets: 0
+Duplicate packets: 0
+Invalid packets: 0
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 0.162208 seconds
+Transfer status: COMPLETE
+
+========================================
+TEST: local_tcp_0loss_unlimited_5mb (TCP port=5008 rate=0 bytes=5000000)
+========================================
+--- CLIENT ---
+TCP socket created successfully.
+Connected to TCP server.
+Connection establishment duration: 0.000210 seconds
+Target rate: Unlimited
+Data transmission completed.
+Total sent data: 5000000 bytes
+Sending duration: 0.006493 seconds
+TCP connection closed.
+--- SERVER ---
+TCP socket created successfully.
+TCP server listening on port 5008...
+Client connected: 127.0.0.1:58138
+Expected data: 5000000 bytes
+Total received data: 5000000 bytes
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 0.006487 seconds
+Transfer status: COMPLETE
+TCP connection closed.
+
+========================================
+TEST: local_udp_0loss_unlimited_5mb (UDP port=5002 rate=0 bytes=5000000)
+========================================
+--- CLIENT ---
+UDP client started.
+Server: 127.0.0.1:5002
+Application data: 5000000 bytes
+Expected packets: 5000
+Target rate: 0.00 Mbps
+
+--- UDP CLIENT RESULTS ---
+Total application data sent: 5000000 bytes
+Total packets sent: 5000
+Sending duration: 0.031737 seconds
+--- SERVER ---
+UDP server listening on port 5002...
+Expected application data: 5000000 bytes
+Expected packets: 5000
+
+--- UDP SERVER RESULTS ---
+Expected data: 5000000 bytes
+Total received application data: 5000000 bytes
+Expected packets: 5000
+Unique received packets: 5000
+Missing packets: 0
+Duplicate packets: 0
+Invalid packets: 0
+Missing data: 0 bytes
+Missing data rate: 0.00%
+Reception duration: 0.185305 seconds
+Transfer status: COMPLETE
+
+========================================
+TEST: error_unreachable_server
+========================================
+--- TCP Client (Server Closed) ---
+Connection failed: Connection refused
+TCP socket created successfully.
+--- UDP Client (Server Closed) ---
+UDP client started.
+Server: 127.0.0.1:5002
+Application data: 1000000 bytes
+Expected packets: 1000
+Target rate: 5.00 Mbps
+
+--- UDP CLIENT RESULTS ---
+Total application data sent: 1000000 bytes
+Total packets sent: 1000
+Sending duration: 1.600095 seconds
+
+========================================
+TEST: error_mid_transfer_disconnect
+========================================
+--- TCP Mid-Transfer Kill (Client) ---
+Send failed: Broken pipe
+TCP socket created successfully.
+Connected to TCP server.
+Connection establishment duration: 0.000164 seconds
+Target rate: 1 Mbps
+--- UDP Mid-Transfer Kill (Client) ---
+UDP client started.
+Server: 127.0.0.1:5002
+Application data: 1000000 bytes
+Expected packets: 1000
+Target rate: 1.00 Mbps
+
+--- UDP CLIENT RESULTS ---
+Total application data sent: 1000000 bytes
+Total packets sent: 1000
+Sending duration: 8.000121 seconds
+
+ALL LOCAL TESTS COMPLETED! Results saved to /mnt/c/Users/sanan/OneDrive/Desktop/Okul/3.SINIF GÜZ DÖNEMİ/COMPUTER NETWORKS/Project/evidence_local
